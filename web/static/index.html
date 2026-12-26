@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ed" />
+    <title>Paddie — 사진을 위한 작업실</title>
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/responsive.css" />
+    <link rel="stylesheet" href="/media.css" />
+    <script src="/api.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Paddie 홈"
+          ><span class="brand-mark">P<span>✳</span></span
+          ><span>Paddie<span class="brand-dot">.</span></span></a
+        >
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="mode-nav" aria-label="작업 종류">
+          <button class="mode-button active" type="button" data-mode="frame" aria-pressed="true">
+            <span class="mode-icon">▣</span
+            ><span>EXIF 프레임<small>프레임을 바로 WebP로</small></span>
+          </button>
+          <button class="mode-button" type="button" data-mode="webp" aria-pressed="false">
+            <span class="mode-icon">↗</span><span>WebP 변환<small>원본 사진만 변환</small></span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note">
+            <span class="privacy-icon">◌</span
+            ><span
+              >사진은 연결된 서버에서 처리됩니다. 서버에 파일을 저장하지 않습니다.</span
+            >
+          </div>
+          <span class="sidebar-version">PADDIE WEB</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <span>PHOTO WORKSPACE</span
+          ><span class="topbar-right"><span class="status-dot"></span> 웹 앱 실행 중</span>
+        </header>
+        <div class="content">
+          <section class="page-intro">
+            <div class="eyebrow"><span class="eyebrow-line"></span> MADE FOR YOUR PHOTOGRAPHS</div>
+            <h1>사진의 다음 장면을<br /><em>만들어 보세요.</em></h1>
+            <p>
+              촬영 정보를 담은 프레임을 만들고 바로 WebP로 저장하세요.<br />원본 사진만 변환할 수도 있습니다.
+            </p>
+          </section>
+
+          <div class="workspace-grid">
+            <section class="main-column" aria-label="파일과 미리보기">
+              <div class="section-heading">
+                <div>
+                  <span class="step">01</span>
+                  <h2>사진 선택</h2>
+                </div>
+                <span class="section-hint">JPG · PNG · TIFF · WebP · HEIF · AVIF</span>
+              </div>
+              <div
+                class="dropzone"
+                id="dropzone"
+                tabindex="0"
+                role="button"
+                aria-label="이미지 파일 추가"
+              >
+                <input
+                  type="file"
+                  id="file-input"
+                  accept="image/jpeg,image/png,image/tiff,image/webp,image/heic,image/heif,image/avif,.jpg,.jpeg,.png,.tif,.tiff,.webp,.heic,.heif,.hif,.avif"
+                  multiple
+                  hidden
+                />
+                <div class="drop-icon" aria-hidden="true"><span>↥</span></div>
+                <strong>사진을 이곳에 놓아주세요</strong
+                ><span>또는 <span class="drop-link">파일 찾아보기</span></span
+                ><small>한 번에 최대 20장 · 파일당 최대 50MB</small>
+              </div>
+              <div class="file-list-head">
+                <strong>작업 목록 <span id="file-count" class="count">0</span></strong
+                ><button type="button" id="clear-button" class="text-button" disabled>
+                  모두 지우기
+                </button>
+              </div>
+              <div id="file-list" class="file-list">
+                <div class="empty-list">선택한 사진이 여기에 표시됩니다.</div>
+              </div>
+
+              <div class="section-heading preview-heading">
+                <div>
+                  <span class="step">02</span>
+                  <h2>미리보기</h2>
+                </div>
+                <span id="preview-caption" class="section-hint">사진을 선택해 주세요</span>
+              </div>
+              <div class="preview-panel" id="preview-panel">
+                <div class="preview-empty">
+                  <div class="preview-symbol">✳</div>
+                  <span>여기에 사진이 나타납니다</span>
+                </div>
+              </div>
+              <div class="preview-meta">
+                <span id="preview-name">아직 선택한 사진이 없습니다</span
+                ><span id="preview-size"></span>
+              </div>
+            </section>
+
+            <aside class="settings-column" aria-label="변환 옵션">
+              <div class="settings-card">
+                <div class="section-heading settings-title">
+                  <div>
+                    <span class="step">03</span>
+                    <h2>작업 설정</h2>
+                  </div>
+                </div>
+                <div class="option-group mode-summary">
+                  <div class="option-icon">▣</div>
+                  <div>
+                    <strong id="mode-title">EXIF 프레임</strong>
+                    <p id="mode-description">프레임을 만든 뒤 WebP로 바로 저장합니다.</p>
+                  </div>
+                </div>
+                <div class="option-group" id="frame-options">
+                  <div class="group-title">프레임 설정</div>
+                  <label class="field-label" for="frame-layout">레이아웃</label
+                  ><select id="frame-layout">
+                    <option value="bottom">하단 여백</option>
+                    <option value="full">전체 여백</option>
+                    <option value="square">정사각형 · 1:1</option>
+                    <option value="four-five">세로형 · 4:5</option>
+                    <option value="none">사진 위에 표시</option>
+                  </select>
+                  <div class="two-fields">
+                    <div>
+                      <label class="field-label" for="frame-format">저장 형식</label
+                      ><select id="frame-format">
+                        <option value="webp">WebP · 바로 저장</option>
+                        <option value="jpeg">JPG</option>
+                        <option value="png">PNG</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="frame-align">글자 정렬</label
+                      ><select id="frame-align">
+                        <option value="center">가운데</option>
+                        <option value="left">왼쪽</option>
+                        <option value="right">오른쪽</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="two-fields color-fields">
+                    <label>배경색<input id="background" type="color" value="#ffffff" /></label
+                    ><label>글자색<input id="foreground" type="color" value="#202020" /></label>
+                  </div>
+                  <label class="field-label" for="frame-caption"
+                    >표시할 문구 <span>비우면 EXIF 자동 입력</span></label
+                  ><textarea
+                    id="frame-caption"
+                    rows="3"
+                    placeholder="{body} · {lens}"
+                  ></textarea>
+                  <p class="field-help">
+                    사진에 정보가 없다면 직접 문구를 입력하세요. {body}, {lens}, {focal_f}, {aper},
+                    {iso}, {ss}를 사용할 수 있습니다.
+                  </p>
+                  <div class="two-fields">
+                    <div>
+                      <label class="field-label" for="logo-select">제조사 로고</label>
+                      <select id="logo-select"><option value="auto">EXIF 자동 선택</option><option value="none">표시 안 함</option></select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="metrics-style">촬영값 표시</label>
+                      <select id="metrics-style"><option value="icons">픽토그램 + 값</option><option value="text">텍스트만</option></select>
+                    </div>
+                  </div>
+                  <p class="field-help">로고는 카메라 제조사를 자동 인식합니다. 맞지 않으면 직접 고르세요.</p>
+                  <label class="field-label" for="name-style">장비명 표기</label>
+                  <select id="name-style">
+                    <option value="official">제조사 명칭 우선</option>
+                    <option value="nickname">약칭 · 별칭</option>
+                  </select>
+                  <div id="alias-fields" class="two-fields hidden">
+                    <div><label class="field-label" for="camera-alias">카메라 별칭</label><input id="camera-alias" type="text" maxlength="80" /></div>
+                    <div><label class="field-label" for="lens-alias">렌즈 별칭</label><input id="lens-alias" type="text" maxlength="80" /></div>
+                  </div>
+                  <p id="alias-note" class="field-help hidden">사진마다 별칭을 입력할 수 있습니다. 비우면 EXIF 약칭을 사용합니다.</p>
+                  <div class="equipment-heading hidden">장비 사진 <span>EXIF 자동 연결 · 사진별 설정</span></div>
+                  <div id="equipment-camera" class="equipment-choice hidden"></div>
+                  <div id="equipment-lens" class="equipment-choice hidden"></div>
+                  <p id="equipment-note" class="field-help hidden">장비 사진 표시는 비활성화했습니다.</p>
+                  <div id="frame-quality-group">
+                    <div class="range-label">
+                      <label for="frame-quality">JPG 품질</label
+                      ><output id="frame-quality-value">92</output>
+                    </div>
+                    <input id="frame-quality" type="range" min="1" max="100" value="92" />
+                  </div>
+                </div>
+                <div class="option-group" id="webp-options">
+                  <div class="group-title">WebP 저장 설정</div>
+                  <div class="range-label"><label for="webp-size-limit">최대 파일 용량</label><output id="webp-size-limit-value" for="webp-size-limit">5 MB</output></div>
+                  <input id="webp-size-limit" type="range" min="0" max="9" step="1" value="3" list="webp-size-steps" />
+                  <datalist id="webp-size-steps"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option><option value="8"></option><option value="9"></option></datalist>
+                  <div class="range-ends"><span>1 MB</span><span>50 MB</span></div>
+                  <p class="field-help">1 · 2 · 3 · 5 · 10 · 15 · 20 · 30 · 40 · 50 MB 중 선택합니다. 품질 100부터 50까지 단계별로 조절합니다.</p>
+                  <label class="check-row"><span><strong>무손실 압축</strong><small>제한 용량을 넘으면 저장할 수 없습니다</small></span><input id="lossless" type="checkbox" /><span class="switch"></span></label>
+                  <label class="check-row" id="exact-row"><span><strong>투명 영역 색상 보존</strong><small>원본만 변환할 때 적용</small></span><input id="exact" type="checkbox" /><span class="switch"></span></label>
+                </div>
+                <div class="option-group">
+                  <div class="group-title">사진 해상도</div>
+                  <label class="field-label" for="resolution-mode">해상도 선택</label
+                  ><select id="resolution-mode">
+                    <option value="original">원본 유지</option>
+                    <option value="long">장축 직접 입력</option>
+                  </select>
+                  <div id="resize-fields" class="resize-fields hidden">
+                    <label class="field-label" for="resize-size">사진 장축 (px)</label
+                    ><input
+                      id="resize-size"
+                      type="number"
+                      min="64"
+                      max="12000"
+                      value="3000"
+                      inputmode="numeric"
+                    />
+                  </div>
+                  <p class="field-help">비율은 유지됩니다. 프레임을 쓰면 결과 크기는 레이아웃에 따라 달라집니다.</p>
+                </div>
+                <div class="option-group last-group">
+                  <div class="group-title">메타데이터</div>
+                  <label class="check-row"
+                    ><span><strong>EXIF 유지</strong><small>촬영 정보를 결과에 포함</small></span
+                    ><input id="keep-exif" type="checkbox" /><span class="switch"></span></label
+                  ><label class="check-row"
+                    ><span
+                      ><strong>ICC 색상 프로파일 유지</strong
+                      ><small>색상 해석 정보 보존</small></span
+                    ><input id="keep-icc" type="checkbox" checked /><span class="switch"></span
+                  ></label>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <div class="action-bar">
+          <div>
+            <strong id="action-title">사진을 추가해 주세요</strong
+            ><span id="action-subtitle">선택한 사진을 한 번에 처리할 수 있습니다.</span>
+          </div>
+          <div class="action-buttons">
+            <button type="button" id="download-all" class="secondary-button hidden">
+              결과 ZIP 받기</button
+            ><button type="button" id="process-button" class="primary-button" disabled>
+              <span>작업 시작</span><span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <dialog id="media-dialog" class="media-dialog" aria-labelledby="media-title">
+      <div class="media-dialog-head"><div><span class="step">COMMONS</span><h2 id="media-title">장비 사진 찾기</h2></div><button id="media-close" type="button" aria-label="닫기">×</button></div>
+      <p>모아둔 사진을 선택하거나 Wikimedia Commons에서 검색하세요. 출처와 라이선스를 확인할 수 있습니다.</p>
+      <div class="local-media-heading">모아둔 장비 사진</div>
+      <div id="media-local" class="media-local" aria-live="polite"></div>
+      <div class="local-media-heading">Commons에서 더 찾기</div>
+      <form id="media-search-form" class="media-search"><input id="media-query" type="search" maxlength="80" placeholder="카메라 또는 렌즈 모델명" required /><button type="submit">검색</button></form>
+      <div id="media-results" class="media-results" aria-live="polite"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

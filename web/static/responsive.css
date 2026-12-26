@@ -1,0 +1,180 @@
+@media (max-width: 1120px) {
+  .sidebar {
+    width: 205px;
+  }
+
+  .content {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .topbar,
+  .action-bar {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .workspace-grid {
+    gap: 18px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(290px, 0.9fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .sidebar {
+    width: 76px;
+    padding: 24px 12px;
+  }
+
+  .brand {
+    padding: 0 7px;
+  }
+
+  .brand > span:last-child,
+  .sidebar-label,
+  .mode-button > span:last-child,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .mode-nav {
+    margin-top: 45px;
+  }
+
+  .mode-button {
+    justify-content: center;
+    padding: 11px;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-column {
+    grid-row: 2;
+  }
+
+  .content {
+    padding-bottom: 120px;
+  }
+
+  .settings-card,
+  .option-group {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+    padding: 13px 18px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    font-size: 23px;
+    padding: 0;
+  }
+
+  .brand > span:last-child {
+    display: inline;
+  }
+
+  .brand-mark {
+    width: 29px;
+    height: 29px;
+    font-size: 22px;
+  }
+
+  .mode-nav {
+    margin: 0;
+    display: flex;
+    gap: 3px;
+  }
+
+  .mode-button {
+    width: auto;
+    padding: 8px 9px;
+  }
+
+  .mode-button > span:last-child {
+    display: none;
+  }
+
+  .mode-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 19px;
+  }
+
+  .topbar {
+    height: 43px;
+    padding: 0 20px;
+  }
+
+  .content {
+    padding: 28px 18px 140px;
+  }
+
+  .page-intro {
+    margin-bottom: 32px;
+  }
+
+  .page-intro h1 {
+    letter-spacing: -1.8px;
+  }
+
+  .page-intro p br {
+    display: none;
+  }
+
+  .workspace-grid {
+    gap: 26px;
+  }
+
+  .preview-panel {
+    height: 280px;
+  }
+
+  .settings-card {
+    padding: 19px;
+  }
+
+  .action-bar {
+    padding: 12px 18px;
+    align-items: stretch;
+  }
+
+  .action-bar > div:first-child {
+    display: none;
+  }
+
+  .action-buttons {
+    width: 100%;
+  }
+
+  .primary-button {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .secondary-button {
+    padding: 0 10px;
+  }
+
+  .toast {
+    right: 18px;
+    left: 18px;
+    bottom: 75px;
+    max-width: none;
+  }
+}
